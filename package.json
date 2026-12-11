@@ -1,0 +1,26 @@
+{
+  "name": "tempo-practice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost",
+    "api": "node --env-file-if-exists=.env server.js",
+    "build": "vite build",
+    "test": "npm run build && node --test",
+    "expo": "npm run build && node scripts/expo.js",
+    "start": "npm run api"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "mongodb": "^6.17.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vite": "^6.3.5"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^12.0.0",
+    "playwright": "^1.65.2"
+  }
+}
