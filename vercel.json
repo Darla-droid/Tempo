@@ -1,0 +1,10 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/auth/:action", "destination": "/api/tempo?tempoPath=auth/:action" },
+    { "source": "/api/session", "destination": "/api/tempo?tempoPath=session" },
+    { "source": "/api/practice", "destination": "/api/tempo?tempoPath=practice" }
+  ]
+}

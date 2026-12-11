@@ -4,6 +4,7 @@ import { randomBytes, scrypt as derive, timingSafeEqual, createHash } from 'node
 import { promisify } from 'node:util'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 const scrypt = promisify(derive)
 const app = express()
@@ -124,7 +125,11 @@ app.use((error, _req, res, next) => {
   res.status(503).json({ error: 'The server could not save or load your data. Check the MongoDB connection and try again.' })
 })
 
-const server = app.listen(port, process.env.HOST, () => {
-  const host = process.env.HOST || 'localhost'
-  console.log(`Tempo listening on http://${host}:${server.address().port}`)
-})
+export default app
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  const server = app.listen(port, process.env.HOST, () => {
+    const host = process.env.HOST || 'localhost'
+    console.log(`Tempo listening on http://${host}:${server.address().port}`)
+  })
+}
